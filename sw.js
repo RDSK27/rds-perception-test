@@ -1,5 +1,5 @@
 /* RDS Perception Speed Test - Service Worker */
-var CACHE = 'pst-v100';
+var CACHE = 'pst-v101';
 var ASSETS = [
   './',
   './index.html',
