@@ -369,7 +369,7 @@ if('serviceWorker' in navigator){
           <button class="start-btn rank-btn" ontouchend="event.stopPropagation();" onclick="showRanking()" aria-label="Ranking"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 13.5v7.5M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 4H4v2a3 3 0 0 0 3 3M17 4h3v2a3 3 0 0 1-3 3"/></svg></button>
         </div>
       </div>
-  <div class="app-ver" style="margin-top:6px;padding-top:0;">v111</div>
+  <div class="app-ver" style="margin-top:6px;padding-top:0;">v112</div>
   <div id="user-name-bar" style="margin-top:8px;">
     <div style="display:flex;width:200px;gap:0;margin:0 auto;">
       <input id="user-ini-input" type="text" maxlength="3" placeholder="INI"
@@ -2694,7 +2694,8 @@ function end(d){
 var N=15;
 (function(){ var s=document.createElement('style'); s.textContent=
   '.pcm{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px;touch-action:none;}'
- +'.pcm .pcm-top{flex:none;display:flex;align-items:center;gap:14px;font:900 13px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#888;}'
+ +'.pcm .pcm-top{flex:none;display:flex;justify-content:center;}'
+ +'.pcm .pcm-lab{flex:none;font:900 13px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#888;text-align:center;}'
  +'.pcm .target-box{border:3px solid #111;}'
  +'.pcm .pcm-gw{flex:1;min-height:0;width:100%;display:flex;align-items:flex-start;justify-content:center;}'
  +'.pcm .grid{flex:none;}'
@@ -2702,9 +2703,10 @@ var N=15;
  document.head.appendChild(s); })();
 function fit(root){ var w=root.querySelector('.pcm-gw'), g=root.querySelector('.grid'); if(!w||!g) return; var side=Math.floor(Math.min(w.clientWidth,w.clientHeight)); if(side<80) return; g.style.width=side+'px'; g.style.height=side+'px'; }
 function draw(stage,cells,tgt,lab,idle){   /* cells: 25 indices de simbolo o -1 = vacia; null = rejilla en blanco */
-  var h='<div class="pcm'+(idle?' idle':'')+'"><div class="pcm-top"><span>'+(lab||'Busca')+'</span>'+(lab?'':'<div class="target-box">'+glyphSVG(tgt)+'</div>')+'</div><div class="pcm-gw"><div class="grid">', k;
+  /* 29-nov (Roberto): el cuadro BLANCO de la muestra siempre arriba y centrado (vacio mientras esperas), sin el texto 'Busca' */
+  var h='<div class="pcm'+(idle?' idle':'')+'"><div class="pcm-top"><div class="target-box">'+(lab?'':glyphSVG(tgt))+'</div></div><div class="pcm-gw"><div class="grid">', k;
   for(k=0;k<25;k++){ var v=cells?cells[k]:-1; h+=(v>=0)?'<div class="cell" data-k="'+k+'">'+glyphSVG(v)+'</div>':'<div class="cell empty" data-k="'+k+'"></div>'; }
-  stage.innerHTML=h+'</div></div></div>';
+  stage.innerHTML=h+'</div></div>'+(lab?'<div class="pcm-lab">'+lab+'</div>':'')+'</div>';
   var r=stage.firstChild; fit(r); setTimeout(function(){ fit(r); },30); return r;
 }
 function normalCells(s,step){ var c=s.syms.slice(), i; for(i=0;i<step;i++) c[s.ord[i]]=-1; return c; }
